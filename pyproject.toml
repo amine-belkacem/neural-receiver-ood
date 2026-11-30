@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nrxood"
+version = "0.0.1"
+description = "Does a neural OFDM receiver keep its edge on channels, speeds and pilot patterns it never saw in training?"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Mohamed Amine Belkacem" }]
+dependencies = [
+    "sionna-no-rt==2.2.0",
+    "torch>=2.9.1",
+    "numpy>=2.2",
+    "scipy>=1.15",
+    "pyyaml>=6.0",
+    "matplotlib>=3.10",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,36 @@
+# System parameters shared by every experiment (spec section 2).
+# Experiments override only the fields they sweep; everything else stays here
+# so that "seen" and "unseen" runs differ by exactly one axis.
+
+system:
+  carrier_frequency_hz: 3.5e9        # NR band n78
+  subcarrier_spacing_hz: 30.0e3      # numerology 1 -> one slot = 0.5 ms
+  num_prb: 12                        # 12 PRB x 12 = 144 subcarriers
+  num_ofdm_symbols: 14               # one slot, normal cyclic prefix
+  num_tx_ant: 1                      # uplink SIMO 1x2
+  num_rx_ant: 2
+
+coding:
+  code_rate: 0.5                     # 5G NR LDPC, rate before rate matching
+  crc: true                          # needed later by the CRC-triggered fallback
+
+modulation:
+  bits_per_symbol: 2                 # 2 = QPSK, 4 = 16-QAM
+
+pilots:
+  num_dmrs_symbols: 1                # training domain: the hardest case for Doppler tracking
+
+# Training domain = the "seen" conditions.
+train_domain:
+  channel_model: CDL-C
+  delay_spread_s: 100.0e-9
+  speed_kmh: [0.0, 30.0]             # drawn uniformly per batch
+  snr_db: [-2.0, 12.0]               # drawn uniformly per example
+
+# Monte-Carlo stopping rule (spec requirement E2).
+bler:
+  min_block_errors: 100
+  max_blocks: 200000
+  confidence: 0.95                   # Wilson interval
+
+seed: 2026
