@@ -1,24 +1,26 @@
 # Running on Kaggle
 
-The heavy simulations run in a Kaggle notebook with a GPU (Settings ->
-Accelerator -> GPU, Internet on). The notebook only clones this repository and
-calls the scripts, so the code that produced a result is always the code in a
-tagged commit.
+The heavy simulations run in Kaggle notebooks with a GPU. Each milestone has a
+ready-to-import notebook here, generated from the `.py` file of the same name
+so the code is reviewable in the repository.
 
-First cell:
+| Notebook | Milestone | Output to bring back |
+|---|---|---|
+| `j0_env_check.ipynb` | J0: versions, GPU, coded-link sanity check, blocks/s vs batch size | `j0_env.json` -> `results/j0_env.json` |
 
-```python
-!git clone --depth 1 https://github.com/amine-belkacem/neural-receiver-ood.git
-%cd neural-receiver-ood
-!pip install -q -e .
-!python scripts/check_env.py
-```
+## Steps
 
-`check_env.py` prints the Python, PyTorch and Sionna versions and the GPU name,
-then runs a coded QPSK link over AWGN. Copy its output into the J0 notes: the
-versions go into every results file later on.
+1. kaggle.com -> **Create -> New Notebook**, then **File -> Import Notebook** and pick the `.ipynb`.
+2. Right panel, **Settings**: Accelerator **GPU**, Internet **On**.
+3. **Run All**.
+4. Download the JSON from the **Output** panel and put it in `results/`.
 
-For reference, the same script on my laptop CPU (4 threads, batch 256,
-5 timed runs after 3 warm-up runs) gave a median of 107 LDPC blocks/s. At that
-rate one BLER point at 10^-3 (about 10^5 blocks) takes about 15 minutes, which
-is why everything beyond unit tests runs on the GPU.
+The notebooks are self-contained: they install the pinned Sionna version and
+need nothing else from the repository.
+
+## Reference point
+
+`j0_env_check.py` on my laptop CPU (4 threads, Sionna 2.2.0, torch 2.15 CPU),
+reduced sizes: 168-187 LDPC (1024,512) blocks/s. At that rate one BLER point
+at 10^-3 (about 10^5 blocks) takes 10-15 minutes, which is why everything
+beyond unit tests runs on the GPU.
