@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from nrxood.config import ConfigError, load_config, max_doppler_hz, parse_system, validate
+from nrxood.config import ConfigError, load_config, max_doppler_hz, mcs_bits_and_rate, parse_system, validate
 
 BASE = Path(__file__).resolve().parents[1] / "configs" / "base.yaml"
 
@@ -57,8 +57,8 @@ def test_negative_speed_rejected():
     "path, value, fragment",
     [
         (("train_domain", "speed_kmh"), [30.0, 0.0], "reversed"),
-        (("coding", "code_rate"), 1.2, "code_rate"),
-        (("modulation", "bits_per_symbol"), 3, "bits_per_symbol"),
+        (("link", "mcs_index"), 3, "mcs_index"),
+        (("link", "mcs_table"), 2, "mcs_table"),
         (("pilots", "num_dmrs_symbols"), 5, "num_dmrs_symbols"),
         (("train_domain", "channel_model"), "TDL-Z", "channel_model"),
         (("system", "subcarrier_spacing_hz"), 20e3, "numerology"),
@@ -82,3 +82,13 @@ def test_missing_key_named_in_error(raw):
 def test_missing_file():
     with pytest.raises(ConfigError, match="not found"):
         load_config("does/not/exist.yaml")
+
+
+def test_mcs_hand_values():
+    # MCS 7: QPSK, 526/1024 = 0.513671875 ; MCS 13: 16-QAM, 490/1024 = 0.478515625
+    bits, rate = mcs_bits_and_rate(7)
+    check("bits MCS 7", bits, 2)
+    check("rate MCS 7", rate, 0.513671875, tol=1e-12)
+    bits, rate = mcs_bits_and_rate(13)
+    check("bits MCS 13", bits, 4)
+    check("rate MCS 13", rate, 0.478515625, tol=1e-12)

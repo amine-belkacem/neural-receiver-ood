@@ -18,7 +18,9 @@ SUBFRAME_DURATION_S = 1.0e-3
 SPEED_OF_LIGHT_M_S = 299_792_458.0
 KMH_TO_MS = 1000.0 / 3600.0
 
-SUPPORTED_BITS_PER_SYMBOL = (2, 4, 6)   # QPSK, 16-QAM, 64-QAM
+# Subset of NR MCS table 1 (38.214, table 5.1.3.1-1) used in this project:
+# index -> (bits per symbol, target code rate x 1024).
+MCS_TABLE_1 = {7: (2, 526), 13: (4, 490)}
 SUPPORTED_CHANNEL_MODELS = ("CDL-A", "CDL-B", "CDL-C", "CDL-D", "CDL-E")
 MAX_DMRS_SYMBOLS = 4                    # NR allows 1 front-loaded + up to 3 additional
 
@@ -103,15 +105,12 @@ def validate(raw: dict) -> None:
     """Check every section the experiments rely on. Raises ConfigError."""
     parse_system(raw)
 
-    rate = float(_require(_require(raw, "coding", "<root>"), "code_rate", "coding"))
-    if not 0.0 < rate < 1.0:
-        raise ConfigError(f"coding.code_rate = {rate} must be strictly between 0 and 1")
-
-    bps = _require(_require(raw, "modulation", "<root>"), "bits_per_symbol", "modulation")
-    if bps not in SUPPORTED_BITS_PER_SYMBOL:
-        raise ConfigError(
-            f"modulation.bits_per_symbol = {bps}, expected one of {SUPPORTED_BITS_PER_SYMBOL}"
-        )
+    link = _require(raw, "link", "<root>")
+    if _require(link, "mcs_table", "link") != 1:
+        raise ConfigError("link.mcs_table: only table 1 is supported")
+    mcs = _require(link, "mcs_index", "link")
+    if mcs not in MCS_TABLE_1:
+        raise ConfigError(f"link.mcs_index = {mcs}, expected one of {sorted(MCS_TABLE_1)}")
 
     n_dmrs = _require(_require(raw, "pilots", "<root>"), "num_dmrs_symbols", "pilots")
     _check_range("pilots.num_dmrs_symbols", n_dmrs, 1, MAX_DMRS_SYMBOLS)
@@ -147,3 +146,11 @@ def load_config(path: str | Path) -> dict:
         raise ConfigError(f"{path} does not contain a YAML mapping")
     validate(raw)
     return raw
+
+
+def mcs_bits_and_rate(mcs_index: int) -> tuple[int, float]:
+    """Bits per symbol and target code rate of an MCS of table 1."""
+    if mcs_index not in MCS_TABLE_1:
+        raise ConfigError(f"mcs_index = {mcs_index}, expected one of {sorted(MCS_TABLE_1)}")
+    bits, rate_x1024 = MCS_TABLE_1[mcs_index]
+    return bits, rate_x1024 / 1024

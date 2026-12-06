@@ -10,12 +10,14 @@ system:
   num_tx_ant: 1                      # uplink SIMO 1x2
   num_rx_ant: 2
 
-coding:
-  code_rate: 0.5                     # 5G NR LDPC, rate before rate matching
-  crc: true                          # needed later by the CRC-triggered fallback
-
-modulation:
-  bits_per_symbol: 2                 # 2 = QPSK, 4 = 16-QAM
+# Modulation and code rate come from the NR MCS table (38.214, table 5.1.3.1-1),
+# so the transport block size, LDPC base graph and CRC are the standard ones.
+# MCS 7  = QPSK,   R = 526/1024 = 0.514
+# MCS 13 = 16-QAM, R = 490/1024 = 0.479
+# The transport-block CRC is always on: the fallback of J4 relies on it.
+link:
+  mcs_table: 1
+  mcs_index: 7
 
 pilots:
   num_dmrs_symbols: 1                # training domain: the hardest case for Doppler tracking
