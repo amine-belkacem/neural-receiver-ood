@@ -1,0 +1,25 @@
+{
+  "source": "Kaggle notebook j0-env-check18bf71b4f2, version 1, commit 61f0f43. Values copied from the run log and the j0_env.json viewer.",
+  "note": "This run had no accelerator (the GPU option of the import dialog was not applied). It validates the NumPy fix and gives a CPU baseline, not the GPU throughput.",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "torch": "2.11.0+cpu",
+  "torch_cuda_build": null,
+  "sionna": "2.2.0",
+  "sionna_available_devices": ["cpu"],
+  "device": "cpu",
+  "cpu_threads": 2,
+  "bler_sweep": [
+    {"ebno_db": 0.5, "block_errors": 18698, "blocks": 20480},
+    {"ebno_db": 1.0, "block_errors": 9561, "blocks": 20480},
+    {"ebno_db": 1.5, "block_errors": 1485, "blocks": 20480},
+    {"ebno_db": 2.0, "block_errors": 60, "blocks": 20480},
+    {"ebno_db": 2.5, "block_errors": 1, "blocks": 20480}
+  ],
+  "throughput": [
+    {"batch": 256, "median_blocks_per_s": 178, "min_blocks_per_s": 174, "max_blocks_per_s": 180, "timed_runs": 10},
+    {"batch": 1024, "median_blocks_per_s": 139, "min_blocks_per_s": 138, "max_blocks_per_s": 141, "timed_runs": 10},
+    {"batch": 4096, "median_blocks_per_s": 79, "min_blocks_per_s": 79, "max_blocks_per_s": 79, "timed_runs": 10},
+    {"batch": 16384, "median_blocks_per_s": 77, "min_blocks_per_s": 76, "max_blocks_per_s": 78, "timed_runs": 10}
+  ]
+}
