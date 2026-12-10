@@ -25,3 +25,19 @@ Rules that go with it:
   a model, a learning rate or a stopping step.
 - Training, validation and BLER evaluation use different random seeds.
 - R0, R1 and R2 are compared on the same blocks with the same LDPC decoder.
+
+## 2026-12-10 - Training length cut to 30,000 steps (J2)
+
+I had planned 60,000 steps of 128 slots. A short trial on a T4 (600 steps, commit
+6a6903b) trains at about 400 to 420 slots/s, so that plan would take more than
+5 hours per modulation, before any BLER measurement. My weekly Kaggle GPU quota
+does not leave enough room for it, so I train for **30,000 steps** (3.84 million
+slots, all different) with the same network and the same learning rate schedule.
+
+I made this choice before the full training. The trial did include a small BLER
+run (5,120 blocks per point) to check the whole chain. It only covered SNRs where
+R1 made no error, so it says nothing about the 10 % BLER target. It did show R2
+still losing blocks there, so I added a few high SNR points to the measurement
+plan to see whether the fully trained network keeps an error floor.
+
+If R2 misses the target and I train longer afterwards, both results are reported.

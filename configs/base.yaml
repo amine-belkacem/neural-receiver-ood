@@ -50,7 +50,7 @@ training:
   seed: 11
   validation_seed: 12
   batch_size: 128
-  steps: 60000
+  steps: 30000
   learning_rate: 2.0e-3
   weight_decay: 1.0e-4
   warmup_steps: 1000
