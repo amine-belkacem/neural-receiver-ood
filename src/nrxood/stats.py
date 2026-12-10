@@ -29,7 +29,10 @@ def wilson_interval(errors: int, trials: int, confidence: float = 0.95) -> tuple
     denom = 1.0 + z2_n
     center = (p + z2_n / 2.0) / denom
     half = z * math.sqrt(p * (1.0 - p) / trials + z2_n / (4.0 * trials)) / denom
-    return float(max(0.0, center - half)), float(min(1.0, center + half))
+    # Both bounds are exact at the extremes; rounding must not push them past the estimate.
+    low = 0.0 if errors == 0 else float(max(0.0, center - half))
+    high = 1.0 if errors == trials else float(min(1.0, center + half))
+    return low, high
 
 
 @dataclass

@@ -53,3 +53,14 @@ def test_stopping_rule_caps_at_max_blocks():
     points = simulate_bler_point(lambda b, s: {"A": 0}, 0.0, 100, 10, 1000)
     check("blocs simules", points[0].blocks, 1000, 0)
     check("erreurs", points[0].block_errors, 0, 0)
+
+
+@pytest.mark.parametrize("n", [512, 1000, 3072, 100_352])
+def test_wilson_bounds_are_exact_at_the_extremes(n):
+    # p = 1: (1 + z2/2n + z2/2n) / (1 + z2/n) = 1 exactly, and symmetrically 0 for p = 0.
+    # In floating point 512/512 came out as 1 - 1e-16, below the estimate itself, which
+    # made matplotlib refuse the error bar at the end of the first J1 run.
+    _, high = wilson_interval(n, n)
+    low, _ = wilson_interval(0, n)
+    check(f"borne haute {n}/{n}", high, 1.0, 0.0)
+    check(f"borne basse 0/{n}", low, 0.0, 0.0)

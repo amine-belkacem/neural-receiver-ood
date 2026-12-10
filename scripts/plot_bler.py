@@ -52,7 +52,7 @@ def main() -> int:
     if len(labels) != len(args.csv):
         raise SystemExit("--labels needs one label per CSV")
 
-    fig, ax = plt.subplots(figsize=(7.0, 4.6))
+    fig, ax = plt.subplots(figsize=(7.0, 5.2))
     for i, (path, dataset) in enumerate(zip(args.csv, labels)):
         marker = DATASET_MARKERS[i % len(DATASET_MARKERS)]
         for receiver, rows in sorted(read_csv(path).items()):
@@ -62,7 +62,9 @@ def main() -> int:
             if seen:
                 x = [r["snr_db"] for r in seen]
                 y = [r["bler"] for r in seen]
-                yerr = [[r["bler"] - r["ci_low"] for r in seen], [r["ci_high"] - r["bler"] for r in seen]]
+                # CSVs written before the Wilson rounding fix can hold ci_high = 1 - 1e-16 at BLER 1.
+                yerr = [[max(0.0, r["bler"] - r["ci_low"]) for r in seen],
+                        [max(0.0, r["ci_high"] - r["bler"]) for r in seen]]
                 ax.errorbar(x, y, yerr=yerr, color=style["color"], ls=style["ls"], marker=marker,
                             ms=5, capsize=2, lw=1.4, label=f"{style['label']}, {dataset}")
             if unseen:
@@ -75,7 +77,8 @@ def main() -> int:
     ax.grid(True, which="both", alpha=0.3)
     ax.set_title(args.title or "BLER vs SNR")
     ax.plot([], [], ls="none", marker="v", color="#8a8986", label="0 errors: 95 % upper bound")
-    ax.legend(fontsize=8, loc="lower left")
+    # Below the axes: inside, it hid measured points whatever the corner.
+    ax.legend(fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=2, frameon=False)
     fig.tight_layout()
     args.out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(args.out, dpi=150)

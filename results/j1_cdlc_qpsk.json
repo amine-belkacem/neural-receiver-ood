@@ -1,0 +1,170 @@
+{
+  "command": "scripts/run_bler.py --mcs 7 --snr -6.0 6.0 0.5 --batch 512 --max-blocks 100000 --out /kaggle/working/results/j1_cdlc_qpsk",
+  "git_commit": "61f0f43924e7d931e45356b068ca24a442e82c76",
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "torch": "2.11.0+cu130",
+  "sionna": "2.2.0",
+  "device": "cuda:0",
+  "gpu": "Tesla T4",
+  "seed": 2026,
+  "condition": {
+    "channel_model": "CDL-C",
+    "delay_spread_s": 1e-07,
+    "speed_min_kmh": 0.0,
+    "speed_max_kmh": 30.0,
+    "num_dmrs_symbols": 1
+  },
+  "mcs_index": 7,
+  "tb_size": 1928,
+  "batch": 512,
+  "min_block_errors": 100,
+  "max_blocks": 100000,
+  "snr_definition": "1/N0, unit TX energy per RE, normalized channel: SNR per RE per RX antenna",
+  "timing": [
+    {
+      "snr_db": -6.0,
+      "blocks": 512,
+      "seconds": 1.21,
+      "slots_per_s": 424.0
+    },
+    {
+      "snr_db": -5.5,
+      "blocks": 512,
+      "seconds": 0.91,
+      "slots_per_s": 565.7
+    },
+    {
+      "snr_db": -5.0,
+      "blocks": 512,
+      "seconds": 0.91,
+      "slots_per_s": 565.5
+    },
+    {
+      "snr_db": -4.5,
+      "blocks": 512,
+      "seconds": 0.91,
+      "slots_per_s": 565.3
+    },
+    {
+      "snr_db": -4.0,
+      "blocks": 512,
+      "seconds": 0.91,
+      "slots_per_s": 565.3
+    },
+    {
+      "snr_db": -3.5,
+      "blocks": 512,
+      "seconds": 0.91,
+      "slots_per_s": 565.2
+    },
+    {
+      "snr_db": -3.0,
+      "blocks": 512,
+      "seconds": 0.91,
+      "slots_per_s": 564.7
+    },
+    {
+      "snr_db": -2.5,
+      "blocks": 512,
+      "seconds": 0.91,
+      "slots_per_s": 565.0
+    },
+    {
+      "snr_db": -2.0,
+      "blocks": 512,
+      "seconds": 0.91,
+      "slots_per_s": 563.7
+    },
+    {
+      "snr_db": -1.5,
+      "blocks": 512,
+      "seconds": 0.91,
+      "slots_per_s": 564.8
+    },
+    {
+      "snr_db": -1.0,
+      "blocks": 5632,
+      "seconds": 9.97,
+      "slots_per_s": 564.9
+    },
+    {
+      "snr_db": -0.5,
+      "blocks": 23552,
+      "seconds": 41.8,
+      "slots_per_s": 563.5
+    },
+    {
+      "snr_db": 0.0,
+      "blocks": 84992,
+      "seconds": 153.04,
+      "slots_per_s": 555.4
+    },
+    {
+      "snr_db": 0.5,
+      "blocks": 100352,
+      "seconds": 183.18,
+      "slots_per_s": 547.8
+    },
+    {
+      "snr_db": 1.0,
+      "blocks": 100352,
+      "seconds": 183.73,
+      "slots_per_s": 546.2
+    },
+    {
+      "snr_db": 1.5,
+      "blocks": 100352,
+      "seconds": 183.65,
+      "slots_per_s": 546.4
+    },
+    {
+      "snr_db": 2.0,
+      "blocks": 100352,
+      "seconds": 183.56,
+      "slots_per_s": 546.7
+    },
+    {
+      "snr_db": 2.5,
+      "blocks": 100352,
+      "seconds": 183.4,
+      "slots_per_s": 547.2
+    },
+    {
+      "snr_db": 3.0,
+      "blocks": 100352,
+      "seconds": 183.5,
+      "slots_per_s": 546.9
+    },
+    {
+      "snr_db": 3.5,
+      "blocks": 100352,
+      "seconds": 183.38,
+      "slots_per_s": 547.2
+    },
+    {
+      "snr_db": 4.0,
+      "blocks": 100352,
+      "seconds": 183.3,
+      "slots_per_s": 547.5
+    },
+    {
+      "snr_db": 4.5,
+      "blocks": 100352,
+      "seconds": 183.24,
+      "slots_per_s": 547.7
+    },
+    {
+      "snr_db": 5.0,
+      "blocks": 100352,
+      "seconds": 183.04,
+      "slots_per_s": 548.2
+    },
+    {
+      "snr_db": 5.5,
+      "blocks": 100352,
+      "seconds": 182.9,
+      "slots_per_s": 548.7
+    }
+  ]
+}
