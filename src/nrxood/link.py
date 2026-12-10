@@ -8,6 +8,7 @@ Receivers sharing the same received grid:
       receiver should beat it.
   R1  LS estimation on the DMRS + linear interpolation + LMMSE + TB decoding.
       The realistic classical reference.
+  R2  neural receiver (neural.py) + TB decoding, once attach_neural() is called.
 
 SNR convention: unit average transmit energy per resource element, channel
 normalized to unit average energy per receive antenna, noise variance
@@ -22,11 +23,10 @@ from dataclasses import dataclass
 import torch
 from sionna.phy.channel import OFDMChannel
 from sionna.phy.channel.tr38901 import CDL, AntennaArray
-from sionna.phy.nr import PUSCHConfig, PUSCHReceiver, PUSCHTransmitter
+from sionna.phy.nr import PUSCHConfig, PUSCHReceiver, PUSCHTransmitter, TBDecoder
 
 from .config import KMH_TO_MS, SUPPORTED_CHANNEL_MODELS, ConfigError, mcs_bits_and_rate, parse_system
-
-RECEIVERS = ("R0", "R1")
+from .neural import NeuralReceiver
 
 
 @dataclass(frozen=True)
@@ -109,21 +109,70 @@ class UplinkLink:
             "R1": PUSCHReceiver(self.transmitter, return_tb_crc_status=True),
         }
 
+        self.bits_per_symbol, _ = mcs_bits_and_rate(self.mcs_index)
+        self.num_rx_ant = system.num_rx_ant
+        self.neural: NeuralReceiver | None = None
+        # Same private blocks PUSCHReceiver uses; safe because the Sionna version is pinned.
+        self._tb_encoder = self.transmitter._tb_encoder
+        self._tb_decoder = TBDecoder(self._tb_encoder)
+        pattern = self.transmitter.resource_grid.pilot_pattern
+        is_data = ~pattern.mask[0, 0].bool().flatten()
+        # Data symbols fill the grid subcarrier first, then OFDM symbol.
+        self.data_index = torch.nonzero(is_data).squeeze(-1)
+        # Grid holding only the DMRS: map all-zero data symbols.
+        no_data = torch.zeros(1, 1, 1, len(self.data_index), dtype=torch.complex64,
+                              device=self.data_index.device)
+        self.pilots = self.transmitter._resource_grid_mapper(no_data)[0, 0, 0]
+
     @property
     def tb_size(self) -> int:
         return int(self.pusch_config.tb_size)
 
-    @staticmethod
-    def noise_variance(snr_db: float) -> torch.Tensor:
-        return torch.tensor(10.0 ** (-snr_db / 10.0))
+    def noise_variance(self, snr_db: float | torch.Tensor) -> torch.Tensor:
+        """N0 for one SNR, or for one SNR per example."""
+        snr = torch.as_tensor(snr_db, dtype=torch.float32, device=self.data_index.device)
+        return 10.0 ** (-snr / 10.0)
 
     @torch.no_grad()
-    def transmit(self, batch_size: int, snr_db: float):
+    def transmit(self, batch_size: int, snr_db: float | torch.Tensor):
         """One batch through the channel: bits, received grid y, true channel h, N0."""
         no = self.noise_variance(snr_db)
         x, bits = self.transmitter(batch_size)
         y, h = self.channel(x, no)
         return bits, y, h, no
+
+    def attach_neural(self, model: NeuralReceiver) -> None:
+        if model.hparams["bits_per_symbol"] != self.bits_per_symbol:
+            raise ValueError(f"model outputs {model.hparams['bits_per_symbol']} bits per symbol, "
+                             f"this link needs {self.bits_per_symbol}")
+        self.neural = model.eval()
+
+    @torch.no_grad()
+    def coded_bits(self, bits: torch.Tensor) -> torch.Tensor:
+        """Scrambled, rate-matched codeword: the training labels, [batch, coded bits]."""
+        return self._tb_encoder(bits)[:, 0]
+
+    def grid_to_codeword(self, grid: torch.Tensor) -> torch.Tensor:
+        """[batch, bits, symbols, subcarriers] -> [batch, coded bits], in transmission order."""
+        return grid.flatten(2)[:, :, self.data_index].transpose(1, 2).flatten(1)
+
+    def neural_llrs(self, model: NeuralReceiver, y: torch.Tensor, no: torch.Tensor) -> torch.Tensor:
+        return self.grid_to_codeword(model(model.features(y[:, 0], self.pilots, no)))
+
+    @torch.no_grad()
+    def classical_llrs(self, name: str, y, no, h) -> torch.Tensor:
+        """LLRs of R0 or R1 before LDPC decoding, to compare with the network's."""
+        receiver = self.receivers[name]
+        if name == "R0":
+            h_hat, err_var = h, torch.zeros(1, device=y.device)
+        else:
+            h_hat, err_var = receiver._channel_estimator(y, no)
+        return receiver._layer_demapper(receiver._mimo_detector(y, h_hat, err_var, no)).flatten(1)
+
+    @torch.no_grad()
+    def decode(self, llrs: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        """LDPC + CRC decoding of [batch, coded bits]: bits [batch, 1, TB size] and CRC status."""
+        return self._tb_decoder(llrs[:, None, :])
 
     @torch.no_grad()
     def step(self, batch_size: int, snr_db: float) -> dict[str, int]:
@@ -133,4 +182,7 @@ class UplinkLink:
         for name, receiver in self.receivers.items():
             bits_hat, _crc_ok = receiver(y, no, h) if name == "R0" else receiver(y, no)
             errors[name] = int(torch.any(bits_hat != bits, dim=-1).sum().item())
+        if self.neural is not None:
+            bits_hat, _crc_ok = self.decode(self.neural_llrs(self.neural, y, no))
+            errors["R2"] = int(torch.any(bits_hat != bits, dim=-1).sum().item())
         return errors

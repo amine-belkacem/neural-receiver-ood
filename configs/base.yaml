@@ -36,3 +36,24 @@ bler:
   confidence: 0.95                   # Wilson interval
 
 seed: 2026
+
+# Neural receiver R2: residual network of depthwise separable convolutions.
+# One (time, frequency) dilation per block; together they let every resource
+# element see the DMRS symbol and a wide span of subcarriers.
+neural:
+  channels: 128
+  dilations: [[1, 1], [1, 2], [2, 4], [2, 8], [2, 8], [2, 4], [1, 2], [1, 1]]
+
+# Different seeds from the evaluation seed above: R2 is never scored on
+# channel draws it was trained or selected on.
+training:
+  seed: 11
+  validation_seed: 12
+  batch_size: 128
+  steps: 60000
+  learning_rate: 2.0e-3
+  weight_decay: 1.0e-4
+  warmup_steps: 1000
+  grad_clip: 1.0
+  validate_every: 2000
+  validation_batches: 16
