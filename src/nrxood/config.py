@@ -135,6 +135,12 @@ def validate(raw: dict) -> None:
     if not 0.0 < conf < 1.0:
         raise ConfigError(f"bler.confidence = {conf} must be strictly between 0 and 1")
 
+    training = _require(raw, "training", "<root>")
+    seeds = [_require(raw, "seed", "<root>"), _require(training, "seed", "training"),
+             _require(training, "validation_seed", "training")]
+    if len(set(seeds)) != 3:
+        raise ConfigError(f"evaluation, training and validation seeds must differ, got {seeds}")
+
 
 def load_config(path: str | Path) -> dict:
     path = Path(path)

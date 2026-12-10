@@ -1,4 +1,4 @@
-"""BLER vs SNR sweep for the classical receivers on one channel condition.
+"""BLER vs SNR sweep of the receivers on one channel condition.
 
 Writes one CSV row per (receiver, SNR) with the Wilson interval, plus a JSON
 file with everything needed to reproduce the run (versions, device, git
@@ -32,6 +32,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from nrxood.config import load_config, mcs_bits_and_rate  # noqa: E402
 from nrxood.link import ChannelCondition, UplinkLink, train_condition  # noqa: E402
+from nrxood.neural import load_checkpoint  # noqa: E402
 from nrxood.stats import simulate_bler_point  # noqa: E402
 
 CSV_FIELDS = ["receiver", "snr_db", "blocks", "block_errors", "bler", "ci_low", "ci_high"]
@@ -58,6 +59,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--batch", type=int, default=256)
     p.add_argument("--max-blocks", type=int, default=None, help="override config bler.max_blocks")
     p.add_argument("--min-errors", type=int, default=None, help="override config bler.min_block_errors")
+    p.add_argument("--checkpoint", type=Path, default=None, help="also run R2 from this checkpoint")
     p.add_argument("--out", required=True, help="output path without extension")
     return p.parse_args()
 
@@ -83,6 +85,12 @@ def main() -> int:
 
     sionna_config.seed = raw["seed"]
     link = UplinkLink(raw, condition, args.mcs)
+    neural_info = None
+    if args.checkpoint is not None:
+        model, neural_info = load_checkpoint(args.checkpoint, link.mcs_index, sionna_config.device)
+        if raw["seed"] in neural_info["seeds"]:
+            raise SystemExit(f"evaluation seed {raw['seed']} was used to train or select {args.checkpoint}")
+        link.attach_neural(model)
     bits, rate = mcs_bits_and_rate(link.mcs_index)
     print(f"{condition} | MCS {link.mcs_index} ({bits} bits/symb, R={rate:.3f}) | TB {link.tb_size} bits")
     print(f"device {sionna_config.device} | {min_errors} errors or {max_blocks} blocks per point")
@@ -128,6 +136,7 @@ def main() -> int:
         "condition": condition.__dict__,
         "mcs_index": link.mcs_index,
         "tb_size": link.tb_size,
+        "neural": neural_info,
         "batch": args.batch,
         "min_block_errors": min_errors,
         "max_blocks": max_blocks,
