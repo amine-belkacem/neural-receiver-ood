@@ -6,6 +6,9 @@ parametric bootstrap: error counts are redrawn from the measured BLER of each
 point. The receivers share the same blocks, but only their counts are stored,
 so the gap interval treats them as independent.
 
+When the neural receiver R2 is present, its gain over R1 is also given as a
+fraction of the R1 - R0 gap: 0 means no better than R1, 1 means as good as R0.
+
 It also pools the highest SNR points of each receiver, to tell a real error
 floor from a curve that is still falling.
 
@@ -52,6 +55,11 @@ def read_counts(path: Path) -> dict[str, tuple[np.ndarray, np.ndarray, np.ndarra
     return {name: tuple(np.array(col) for col in zip(*sorted(v))) for name, v in rows.items()}
 
 
+def gap_closed(r0_db, r1_db, r2_db):
+    """Fraction of the R1 - R0 gap recovered by R2 (negative if R2 is worse than R1)."""
+    return (r1_db - r2_db) / (r1_db - r0_db)
+
+
 def interval(draws: np.ndarray) -> list[float]:
     return [round(float(q), 3) for q in np.nanpercentile(draws, [2.5, 97.5])]
 
@@ -75,6 +83,11 @@ def summarize(path: Path, targets: list[float], floor_from_db: float | None) -> 
         if {"R0", "R1"} <= counts.keys():
             entry["gap_R1_minus_R0_db"] = round(entry["R1"]["snr_db"] - entry["R0"]["snr_db"], 3)
             entry["gap_ci95_db"] = interval(draws["R1"] - draws["R0"])
+        if {"R0", "R1", "R2"} <= counts.keys():
+            entry["gain_R2_over_R1_db"] = round(entry["R1"]["snr_db"] - entry["R2"]["snr_db"], 3)
+            entry["gain_ci95_db"] = interval(draws["R1"] - draws["R2"])
+            entry["gap_closed"] = round(gap_closed(*(entry[r]["snr_db"] for r in ("R0", "R1", "R2"))), 3)
+            entry["gap_closed_ci95"] = interval(gap_closed(draws["R0"], draws["R1"], draws["R2"]))
         out["targets"][f"{target:g}"] = entry
 
     if floor_from_db is not None:
