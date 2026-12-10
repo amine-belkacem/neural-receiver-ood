@@ -20,7 +20,7 @@ def make_link(mcs, n_dmrs=1):
 
 
 def small_model(bits):
-    return NeuralReceiver(2, bits, channels=16, dilations=[[1, 1], [1, 2]])
+    return NeuralReceiver(2, bits, channels=16, dilations=[[1, 1], [1, 2]]).to(sionna_config.device)
 
 
 @pytest.mark.parametrize("mcs, n_dmrs, coded", [
@@ -72,7 +72,7 @@ def test_classical_llrs_reproduce_the_sionna_receiver():
 
 def test_full_model_size_and_output():
     link = make_link(13)
-    model = NeuralReceiver(2, 4, **RAW["neural"])
+    model = NeuralReceiver(2, 4, **RAW["neural"]).to(sionna_config.device)
     params = count_parameters(model)
     assert 100_000 <= params <= 1_000_000, f"ECHEC taille : {params} parametres, attendu 1e5 a 1e6"
     _, y, _, no = link.transmit(2, torch.tensor([3.0, 9.0]))
@@ -110,8 +110,8 @@ def test_network_learns_on_one_batch():
 def test_checkpoint_round_trip(tmp_path):
     model = small_model(2).eval()
     save_checkpoint(tmp_path / "m.pt", model, 7, {"step": 3})
-    loaded, info = load_checkpoint(tmp_path / "m.pt", 7, "cpu")
-    x = torch.randn(1, 11, 14, 144)
+    loaded, info = load_checkpoint(tmp_path / "m.pt", 7, sionna_config.device)
+    x = torch.randn(1, 11, 14, 144, device=sionna_config.device)
     assert torch.equal(model(x), loaded(x)) and info == {"step": 3}, "ECHEC : modele relu different"
     with pytest.raises(ValueError, match="MCS 7"):
         load_checkpoint(tmp_path / "m.pt", 13, "cpu")
