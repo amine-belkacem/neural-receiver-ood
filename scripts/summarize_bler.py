@@ -3,7 +3,8 @@
 The SNR at the target is read by linear interpolation of log10(BLER) between
 the two measured points that bracket it. Its 95 % interval comes from a
 parametric bootstrap: error counts are redrawn from the measured BLER of each
-point. The receivers share the same blocks, but only their counts are stored,
+point. A target that the sweep does not bracket for every receiver is left out.
+The receivers share the same blocks, but only their counts are stored,
 so the gap interval treats them as independent.
 
 When the neural receiver R2 is present, its gain over R1 is also given as a
@@ -80,6 +81,8 @@ def summarize(path: Path, targets: list[float], floor_from_db: float | None) -> 
                 "snr_db": round(snr_at_target(snr, k / n, target), 3),
                 "ci95_db": interval(draws[name]),
             }
+        if any(np.isnan(e["snr_db"]) for e in entry.values()):
+            continue  # this sweep does not bracket the target for every receiver
         if {"R0", "R1"} <= counts.keys():
             entry["gap_R1_minus_R0_db"] = round(entry["R1"]["snr_db"] - entry["R0"]["snr_db"], 3)
             entry["gap_ci95_db"] = interval(draws["R1"] - draws["R0"])
@@ -112,8 +115,8 @@ def main() -> int:
     p.add_argument("--out", type=Path, required=True)
     args = p.parse_args()
     result = {path.stem: summarize(path, args.targets, args.floor_from) for path in args.csv}
-    args.out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(result, indent=2))
+    args.out.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    print(json.dumps(result, indent=2, allow_nan=False))
     return 0
 
 

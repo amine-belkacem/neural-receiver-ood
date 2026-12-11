@@ -1,0 +1,101 @@
+{
+  "command": "scripts/run_bler.py --mcs 13 --snr 3 8 0.5 --batch 512 --max-blocks 100000 --checkpoint out/r2_16qam.pt --out out/j2_cdlc_16qam",
+  "git_commit": "0c2b7aabb8ab4ee8eaa310fd592e9afc1dc3d89a",
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "torch": "2.11.0+cu130",
+  "sionna": "2.2.0",
+  "device": "cuda:0",
+  "gpu": "Tesla T4",
+  "seed": 2026,
+  "condition": {
+    "channel_model": "CDL-C",
+    "delay_spread_s": 1e-07,
+    "speed_min_kmh": 0.0,
+    "speed_max_kmh": 30.0,
+    "num_dmrs_symbols": 1
+  },
+  "mcs_index": 13,
+  "tb_size": 3624,
+  "neural": {
+    "step": 30000,
+    "val_information": 0.6503414558117866,
+    "seeds": [
+      11,
+      12
+    ],
+    "git_commit": "0c2b7aabb8ab4ee8eaa310fd592e9afc1dc3d89a"
+  },
+  "batch": 512,
+  "min_block_errors": 100,
+  "max_blocks": 100000,
+  "snr_definition": "1/N0, unit TX energy per RE, normalized channel: SNR per RE per RX antenna",
+  "timing": [
+    {
+      "snr_db": 3.0,
+      "blocks": 512,
+      "seconds": 3.73,
+      "slots_per_s": 137.4
+    },
+    {
+      "snr_db": 3.5,
+      "blocks": 3072,
+      "seconds": 19.35,
+      "slots_per_s": 158.8
+    },
+    {
+      "snr_db": 4.0,
+      "blocks": 15360,
+      "seconds": 96.86,
+      "slots_per_s": 158.6
+    },
+    {
+      "snr_db": 4.5,
+      "blocks": 67072,
+      "seconds": 422.42,
+      "slots_per_s": 158.8
+    },
+    {
+      "snr_db": 5.0,
+      "blocks": 100352,
+      "seconds": 631.07,
+      "slots_per_s": 159.0
+    },
+    {
+      "snr_db": 5.5,
+      "blocks": 100352,
+      "seconds": 631.4,
+      "slots_per_s": 158.9
+    },
+    {
+      "snr_db": 6.0,
+      "blocks": 100352,
+      "seconds": 630.73,
+      "slots_per_s": 159.1
+    },
+    {
+      "snr_db": 6.5,
+      "blocks": 100352,
+      "seconds": 630.89,
+      "slots_per_s": 159.1
+    },
+    {
+      "snr_db": 7.0,
+      "blocks": 100352,
+      "seconds": 629.92,
+      "slots_per_s": 159.3
+    },
+    {
+      "snr_db": 7.5,
+      "blocks": 100352,
+      "seconds": 629.75,
+      "slots_per_s": 159.4
+    },
+    {
+      "snr_db": 8.0,
+      "blocks": 100352,
+      "seconds": 629.44,
+      "slots_per_s": 159.4
+    }
+  ]
+}

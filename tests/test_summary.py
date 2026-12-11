@@ -44,3 +44,11 @@ def test_summary_reports_r2_gain(tmp_path):
         assert abs(entry[key] - expected) < 1e-9, f"ECHEC {key} : obtenu {entry[key]}, attendu {expected}"
         low, high = entry[{"gain_R2_over_R1_db": "gain_ci95_db", "gap_closed": "gap_closed_ci95"}[key]]
         assert low < expected < high, f"ECHEC intervalle {key} : [{low}, {high}] ne contient pas {expected}"
+
+
+def test_unbracketed_target_is_left_out(tmp_path):
+    # BLER only goes from 1e-1 to 1e-3: 1e-2 is crossed, 1e-5 is not.
+    path = tmp_path / "curve.csv"
+    path.write_text("receiver,snr_db,blocks,block_errors\nR0,0,100000,10000\nR0,2,100000,100\n", encoding="utf-8")
+    got = list(summary.summarize(path, [1e-2, 1e-5], None)["targets"])
+    assert got == ["0.01"], f"ECHEC cibles resumees : obtenu {got}, attendu ['0.01']"

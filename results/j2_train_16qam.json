@@ -1,0 +1,66 @@
+{
+  "git_commit": "0c2b7aabb8ab4ee8eaa310fd592e9afc1dc3d89a",
+  "torch": "2.11.0+cu130",
+  "device": "cuda:0",
+  "gpu": "Tesla T4",
+  "mcs_index": 13,
+  "parameters": 298244,
+  "steps": 30000,
+  "batch": 128,
+  "training": {
+    "seed": 11,
+    "validation_seed": 12,
+    "batch_size": 128,
+    "steps": 30000,
+    "learning_rate": 0.002,
+    "weight_decay": 0.0001,
+    "warmup_steps": 1000,
+    "grad_clip": 1.0,
+    "validate_every": 2000,
+    "validation_batches": 16
+  },
+  "neural": {
+    "channels": 128,
+    "dilations": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "reference_information": {
+    "R0": 0.654012003599513,
+    "R1": 0.5971866475790157
+  },
+  "best_val_information": 0.6503414558117866,
+  "minutes": 140.8,
+  "slots_per_s": 454.5
+}
