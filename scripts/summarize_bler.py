@@ -36,10 +36,16 @@ BOOTSTRAP_DRAWS = 10_000
 BOOTSTRAP_SEED = 2026
 
 
-def snr_at_target(snr: np.ndarray, bler: np.ndarray, target: float) -> float:
-    """SNR of the first downward crossing of target, or NaN if it is not bracketed."""
+def snr_at_target(snr: np.ndarray, bler: np.ndarray, target: float, blocks: np.ndarray | None = None) -> float:
+    """SNR of the first downward crossing of target, or NaN if it is not bracketed.
+
+    A point without any error has no logarithm. Given the block counts, it counts
+    as half an error; without them, the crossing is left undefined.
+    """
     for i in range(len(snr) - 1):
         high, low = bler[i], bler[i + 1]
+        if low == 0.0 and blocks is not None:
+            low = 0.5 / blocks[i + 1]
         if high >= target > low and low > 0.0:
             frac = (np.log10(high) - np.log10(target)) / (np.log10(high) - np.log10(low))
             return float(snr[i] + frac * (snr[i + 1] - snr[i]))
@@ -76,9 +82,9 @@ def summarize(path: Path, targets: list[float], floor_from_db: float | None) -> 
     for target in targets:
         entry, draws = {}, {}
         for name, (snr, n, k) in counts.items():
-            draws[name] = np.array([snr_at_target(snr, b, target) for b in redrawn[name]])
+            draws[name] = np.array([snr_at_target(snr, b, target, n) for b in redrawn[name]])
             entry[name] = {
-                "snr_db": round(snr_at_target(snr, k / n, target), 3),
+                "snr_db": round(snr_at_target(snr, k / n, target, n), 3),
                 "ci95_db": interval(draws[name]),
             }
         if any(np.isnan(e["snr_db"]) for e in entry.values()):

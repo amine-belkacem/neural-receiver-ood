@@ -4,6 +4,9 @@ The job carries a git bundle of the current commit, so the code that runs is
 exactly a commit of this repository and its hash ends up in every result file.
 The working tree must be clean for that reason.
 
+Trained networks are not in git. With --dataset, the job copies the .pt files
+of that private Kaggle dataset into checkpoints/ before running anything.
+
 Commands given with --gpu0 and --gpu1 run side by side, one process per GPU;
 commands given several times on the same GPU run one after the other. Files
 written to out/ come back as the job output.
@@ -38,6 +41,7 @@ from pathlib import Path
 BUNDLE = "{bundle}"
 QUEUES = {queues}
 COMMIT = "{commit}"
+DATASET = {dataset!r}
 REPO, OUT = Path("/tmp/repo"), Path("/kaggle/working/out")
 
 Path("/tmp/repo.bundle").write_bytes(base64.b64decode(BUNDLE))
@@ -47,6 +51,13 @@ assert head == COMMIT, (head, COMMIT)
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-e", ".[test]"], cwd=REPO, check=True)
 OUT.mkdir(parents=True, exist_ok=True)
 (REPO / "out").symlink_to(OUT)
+if DATASET:
+    (REPO / "checkpoints").mkdir(exist_ok=True)
+    found = sorted(Path("/kaggle/input").rglob("*.pt"))
+    assert found, "no .pt file under /kaggle/input"
+    for path in found:
+        shutil.copy(path, REPO / "checkpoints" / path.name)
+        print("checkpoint", path.name, flush=True)
 subprocess.run(["nvidia-smi", "-L"])
 subprocess.run([sys.executable, "-m", "pytest", "-q", "--color=no"], cwd=REPO, check=True)
 
@@ -98,6 +109,7 @@ def main() -> int:
     p.add_argument("--name", required=True, help="Kaggle notebook slug")
     p.add_argument("--gpu0", action="append", default=[], help="command, without 'python'")
     p.add_argument("--gpu1", action="append", default=[])
+    p.add_argument("--dataset", default=None, help="private Kaggle dataset holding the checkpoints, owner/slug")
     p.add_argument("--kaggle", default="kaggle", help="path of the Kaggle CLI")
     p.add_argument("--wait-minutes", type=float, default=0.0, help="how long to wait for a free GPU session")
     args = p.parse_args()
@@ -114,7 +126,7 @@ def main() -> int:
         bundle = Path(tmp) / "repo.bundle"
         subprocess.run(["git", "bundle", "create", "-q", str(bundle), "main"], cwd=ROOT, check=True)
         source = JOB.format(commit=commit, bundle=base64.b64encode(bundle.read_bytes()).decode(),
-                            queues=repr({0: args.gpu0, 1: args.gpu1}))
+                            queues=repr({0: args.gpu0, 1: args.gpu1}), dataset=args.dataset)
         if len(source) > MAX_SOURCE_BYTES:
             raise SystemExit(f"job source is {len(source)} bytes, too large for Kaggle")
         job_dir = Path(tmp) / "job"
@@ -124,7 +136,7 @@ def main() -> int:
             "id": f"{args.owner}/{args.name}", "title": args.name, "code_file": "job.py",
             "language": "python", "kernel_type": "script", "is_private": True,
             "enable_gpu": True, "enable_internet": True, "machine_shape": "NvidiaTeslaT4",
-            "dataset_sources": [], "competition_sources": [], "kernel_sources": [], "model_sources": [],
+            "dataset_sources": [args.dataset] if args.dataset else [], "competition_sources": [], "kernel_sources": [], "model_sources": [],
         }), encoding="utf-8")
         push(cli, job_dir, args.wait_minutes)
     print(f"pushed commit {commit[:7]}")

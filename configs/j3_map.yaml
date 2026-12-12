@@ -1,0 +1,15 @@
+# Generalization map (J3): each axis moves away from the training condition of base.yaml.
+# Only the fields listed here change. Protocol fixed in docs/decisions.md.
+axes:
+  channel_model: [CDL-A, CDL-B, CDL-C, CDL-D, CDL-E]
+  speed_kmh: [0, 30, 60, 120, 250, 500]      # fixed speed, not a range
+  delay_spread_ns: [30, 100, 300, 1000]
+  num_dmrs_symbols: [1, 2, 3]
+
+sweep:
+  snr_start_db: {7: -5.0, 13: -1.0}          # per MCS, below 10 % BLER for every receiver
+  snr_stop_db: 12.0                          # top of the training range, always measured
+  snr_step_db: 0.5
+  stop_below_bler: 0.01
+  batch_size: 512
+  max_blocks: 10240

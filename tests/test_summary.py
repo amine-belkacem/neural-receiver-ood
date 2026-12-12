@@ -52,3 +52,11 @@ def test_unbracketed_target_is_left_out(tmp_path):
     path.write_text("receiver,snr_db,blocks,block_errors\nR0,0,100000,10000\nR0,2,100000,100\n", encoding="utf-8")
     got = list(summary.summarize(path, [1e-2, 1e-5], None)["targets"])
     assert got == ["0.01"], f"ECHEC cibles resumees : obtenu {got}, attendu ['0.01']"
+
+
+def test_point_without_error_counts_as_half_an_error():
+    # 1e-1 at 0 dB, then 0 errors in 500 blocks at 1 dB, read as 0.5 / 500 = 1e-3.
+    # log10 drops by 2 per dB, so 1e-2 is reached at 0.5 dB.
+    snr, bler, blocks = np.array([0.0, 1.0]), np.array([1e-1, 0.0]), np.array([1000, 500])
+    got = summary.snr_at_target(snr, bler, 1e-2, blocks)
+    assert abs(got - 0.5) < 1e-12, f"ECHEC point sans erreur : obtenu {got}, attendu 0.5"
