@@ -64,6 +64,7 @@ def test_negative_speed_rejected():
         (("system", "subcarrier_spacing_hz"), 20e3, "numerology"),
         (("bler", "min_block_errors"), 10**6, "max_blocks"),
         (("training", "seed"), 2026, "seeds must differ"),
+        (("statistics", "seed"), 11, "seeds must differ"),
     ],
 )
 def test_bad_values_rejected(raw, path, value, fragment):

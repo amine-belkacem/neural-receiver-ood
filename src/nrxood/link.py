@@ -7,7 +7,9 @@ Receivers sharing the same received grid:
   R0  perfect CSI + LMMSE detection + TB decoding. Genie bound: no practical
       receiver should beat it.
   R1  LS estimation on the DMRS + linear interpolation + LMMSE + TB decoding.
-      The realistic classical reference.
+      The simple classical reference.
+  R1b same as R1, but with an LMMSE channel estimator whose statistics come from
+      the training condition, once attach_lmmse() is called (lmmse.py).
   R2  neural receiver (neural.py) + TB decoding, once attach_neural() is called.
 
 SNR convention: unit average transmit energy per resource element, channel
@@ -18,14 +20,17 @@ receive antenna, before any combining gain.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 import torch
-from sionna.phy.channel import OFDMChannel
+from sionna.phy import config as sionna_config
+from sionna.phy.channel import GenerateOFDMChannel, OFDMChannel
 from sionna.phy.channel.tr38901 import CDL, AntennaArray
 from sionna.phy.nr import PUSCHConfig, PUSCHReceiver, PUSCHTransmitter, TBDecoder
 
 from .config import KMH_TO_MS, SUPPORTED_CHANNEL_MODELS, ConfigError, mcs_bits_and_rate, parse_system
+from .lmmse import WienerChannelEstimator
 from .neural import NeuralReceiver
 
 
@@ -78,6 +83,21 @@ def build_pusch_config(raw: dict, mcs_index: int, num_dmrs_symbols: int) -> PUSC
     return pc
 
 
+def build_cdl(raw: dict, condition: ChannelCondition) -> CDL:
+    system = parse_system(raw)
+    fc = system.carrier_frequency_hz
+    return CDL(
+        condition.channel_model.split("-")[1],
+        condition.delay_spread_s,
+        fc,
+        AntennaArray(1, system.num_tx_ant, "single", "V", "omni", fc),
+        AntennaArray(1, system.num_rx_ant, "single", "V", "38.901", fc),
+        "uplink",
+        min_speed=condition.speed_min_kmh * KMH_TO_MS,
+        max_speed=condition.speed_max_kmh * KMH_TO_MS,
+    )
+
+
 class UplinkLink:
     """Transmitter + CDL channel + classical receivers, built once and reused per batch."""
 
@@ -88,21 +108,8 @@ class UplinkLink:
         self.pusch_config = build_pusch_config(raw, self.mcs_index, condition.num_dmrs_symbols)
 
         self.transmitter = PUSCHTransmitter(self.pusch_config, output_domain="freq", return_bits=True)
-        fc = system.carrier_frequency_hz
-        ut_array = AntennaArray(1, system.num_tx_ant, "single", "V", "omni", fc)
-        bs_array = AntennaArray(1, system.num_rx_ant, "single", "V", "38.901", fc)
-        cdl = CDL(
-            condition.channel_model.split("-")[1],
-            condition.delay_spread_s,
-            fc,
-            ut_array,
-            bs_array,
-            "uplink",
-            min_speed=condition.speed_min_kmh * KMH_TO_MS,
-            max_speed=condition.speed_max_kmh * KMH_TO_MS,
-        )
         self.channel = OFDMChannel(
-            cdl, self.transmitter.resource_grid, normalize_channel=True, return_channel=True
+            build_cdl(raw, condition), self.transmitter.resource_grid, normalize_channel=True, return_channel=True
         )
         self.receivers = {
             "R0": PUSCHReceiver(self.transmitter, channel_estimator="perfect", return_tb_crc_status=True),
@@ -141,6 +148,26 @@ class UplinkLink:
         y, h = self.channel(x, no)
         return bits, y, h, no
 
+    def fit_lmmse(self, raw: dict, slots: int | None = None) -> WienerChannelEstimator:
+        """Channel estimator of R1b for this pilot pattern. Its statistics always come from the training condition, whatever this link tests.
+
+        This moves Sionna's random generator: seed it again before measuring.
+        """
+        stats = raw["statistics"]
+        slots, batch = slots or stats["slots"], stats["batch_size"]
+        sionna_config.seed = stats["seed"]
+        generate = GenerateOFDMChannel(build_cdl(raw, train_condition(raw)), self.transmitter.resource_grid,
+                                       normalize_channel=True)
+        with torch.no_grad():
+            channels = (generate(batch)[:, 0, :, 0, 0] for _ in range(math.ceil(slots / batch)))
+            return WienerChannelEstimator(self.pilots, self.num_rx_ant, channels)
+
+    def attach_lmmse(self, estimator: WienerChannelEstimator) -> None:
+        if not torch.equal(estimator.pilots, self.pilots):
+            raise ValueError("the estimator was fitted for another pilot pattern")
+        self.receivers["R1b"] = PUSCHReceiver(self.transmitter, channel_estimator=estimator,
+                                              return_tb_crc_status=True)
+
     def attach_neural(self, model: NeuralReceiver) -> None:
         if model.hparams["bits_per_symbol"] != self.bits_per_symbol:
             raise ValueError(f"model outputs {model.hparams['bits_per_symbol']} bits per symbol, "
@@ -161,7 +188,7 @@ class UplinkLink:
 
     @torch.no_grad()
     def classical_llrs(self, name: str, y, no, h) -> torch.Tensor:
-        """LLRs of R0 or R1 before LDPC decoding, to compare with the network's."""
+        """LLRs of a classical receiver before LDPC decoding, to compare with the network's."""
         receiver = self.receivers[name]
         if name == "R0":
             h_hat, err_var = h, torch.zeros(1, device=y.device)

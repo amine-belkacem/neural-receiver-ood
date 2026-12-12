@@ -60,6 +60,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--max-blocks", type=int, default=None, help="override config bler.max_blocks")
     p.add_argument("--min-errors", type=int, default=None, help="override config bler.min_block_errors")
     p.add_argument("--checkpoint", type=Path, default=None, help="also run R2 from this checkpoint")
+    p.add_argument("--lmmse", action="store_true", help="also run R1b (LMMSE with training statistics)")
     p.add_argument("--out", required=True, help="output path without extension")
     return p.parse_args()
 
@@ -91,6 +92,9 @@ def main() -> int:
         if raw["seed"] in neural_info["seeds"]:
             raise SystemExit(f"evaluation seed {raw['seed']} was used to train or select {args.checkpoint}")
         link.attach_neural(model)
+    if args.lmmse:
+        link.attach_lmmse(link.fit_lmmse(raw))
+        sionna_config.seed = raw["seed"]
     bits, rate = mcs_bits_and_rate(link.mcs_index)
     print(f"{condition} | MCS {link.mcs_index} ({bits} bits/symb, R={rate:.3f}) | TB {link.tb_size} bits")
     print(f"device {sionna_config.device} | {min_errors} errors or {max_blocks} blocks per point")
@@ -137,6 +141,7 @@ def main() -> int:
         "mcs_index": link.mcs_index,
         "tb_size": link.tb_size,
         "neural": neural_info,
+        "lmmse_statistics": raw["statistics"] if args.lmmse else None,
         "batch": args.batch,
         "min_block_errors": min_errors,
         "max_blocks": max_blocks,

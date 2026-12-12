@@ -136,10 +136,13 @@ def validate(raw: dict) -> None:
         raise ConfigError(f"bler.confidence = {conf} must be strictly between 0 and 1")
 
     training = _require(raw, "training", "<root>")
+    statistics = _require(raw, "statistics", "<root>")
+    _check_range("statistics.slots", _require(statistics, "slots", "statistics"), 1)
+    _check_range("statistics.batch_size", _require(statistics, "batch_size", "statistics"), 1)
     seeds = [_require(raw, "seed", "<root>"), _require(training, "seed", "training"),
-             _require(training, "validation_seed", "training")]
-    if len(set(seeds)) != 3:
-        raise ConfigError(f"evaluation, training and validation seeds must differ, got {seeds}")
+             _require(training, "validation_seed", "training"), _require(statistics, "seed", "statistics")]
+    if len(set(seeds)) != len(seeds):
+        raise ConfigError(f"evaluation, training, validation and statistics seeds must differ, got {seeds}")
 
 
 def load_config(path: str | Path) -> dict:

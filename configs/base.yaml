@@ -57,3 +57,9 @@ training:
   grad_clip: 1.0
   validate_every: 2000
   validation_batches: 16
+
+# R1b: channel covariance measured on the training condition, with its own seed.
+statistics:
+  seed: 13
+  slots: 51200
+  batch_size: 256
