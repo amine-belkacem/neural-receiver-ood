@@ -1,0 +1,86 @@
+{
+  "command": "scripts/run_map.py --mcs 7 --checkpoint checkpoints/r2_qpsk.pt --out out/j3_map_qpsk",
+  "git_commit": "0fe2e9c49bf033c58b6a8c878eb885ee548efd6a",
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "torch": "2.11.0+cu130",
+  "sionna": "2.2.0",
+  "device": "cuda:0",
+  "gpu": "Tesla T4",
+  "seed": 2026,
+  "mcs_index": 7,
+  "neural": {
+    "step": 30000,
+    "val_information": 0.8932280417679751,
+    "seeds": [
+      11,
+      12
+    ],
+    "git_commit": "0c2b7aabb8ab4ee8eaa310fd592e9afc1dc3d89a"
+  },
+  "axes": {
+    "channel_model": [
+      "CDL-A",
+      "CDL-B",
+      "CDL-C",
+      "CDL-D",
+      "CDL-E"
+    ],
+    "speed_kmh": [
+      0,
+      30,
+      60,
+      120,
+      250,
+      500
+    ],
+    "delay_spread_ns": [
+      30,
+      100,
+      300,
+      1000
+    ],
+    "num_dmrs_symbols": [
+      1,
+      2,
+      3
+    ]
+  },
+  "sweep": {
+    "snr_start_db": {
+      "7": -5.0,
+      "13": -1.0
+    },
+    "snr_stop_db": 12.0,
+    "snr_step_db": 0.5,
+    "stop_below_bler": 0.01,
+    "batch_size": 512,
+    "max_blocks": 10240,
+    "min_block_errors": 100
+  },
+  "statistics": {
+    "seed": 13,
+    "slots": 51200,
+    "batch_size": 256
+  },
+  "conditions_kept_from_a_previous_run": 0,
+  "minutes_per_condition": {
+    "channel_model=CDL-A": 4.3,
+    "channel_model=CDL-B": 5.28,
+    "channel_model=CDL-C, delay_spread_ns=100, num_dmrs_symbols=1": 4.82,
+    "channel_model=CDL-D": 4.33,
+    "channel_model=CDL-E": 4.34,
+    "speed_kmh=0": 4.82,
+    "speed_kmh=30": 4.82,
+    "speed_kmh=60": 6.38,
+    "speed_kmh=120": 21.45,
+    "speed_kmh=250": 20.85,
+    "speed_kmh=500": 20.06,
+    "delay_spread_ns=30": 4.38,
+    "delay_spread_ns=300": 11.88,
+    "delay_spread_ns=1000": 20.87,
+    "num_dmrs_symbols=2": 4.56,
+    "num_dmrs_symbols=3": 4.17
+  },
+  "minutes": 147.3
+}

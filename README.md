@@ -1,7 +1,10 @@
 # neural-receiver-ood
 
-**Status: milestone J2 done. The neural receiver beats LS + LMMSE on the channel it was trained on.
-Nothing is measured outside that channel yet, which is the actual question of this project.**
+**Status: milestone J3 done, the generalization map.** Short answer: the neural receiver keeps
+its gain over LS + LMMSE on most unseen channels and copes best with speed, but almost all of its
+gain on the training channel also comes with a classical LMMSE estimator that knows the channel
+statistics. It collapses when the delay spread is ten times larger and gets worse with more pilots
+than it was trained with.
 
 Does a neural OFDM receiver keep its advantage over a classical LS + LMMSE receiver
 on channels, speeds and pilot patterns it never saw during training? And when it
@@ -19,7 +22,7 @@ at a time away from it.
 | J0 | Environment, config, related work | paper notes under review |
 | J1 | Classical chain validated (AWGN vs. theory, BLER with Wilson intervals) | done |
 | J2 | Neural receiver, in-distribution BLER | done |
-| J3 | Generalization map (channel, speed, delay spread, pilots) | - |
+| J3 | Generalization map (channel, speed, delay spread, pilots) | done |
 | J4 | CRC-triggered and LLR-based fallback | - |
 | J5 | FLOPs, latency (GPU / CPU / Raspberry Pi 5), INT8 | - |
 
@@ -73,16 +76,76 @@ How to read this:
 - **This is the easy case.** R2 is tested on the channel model it was trained on
   (with other random seeds), so it had every chance to learn that channel's statistics.
 - **R1 is a simple baseline.** It interpolates linearly between pilots and knows
-  nothing about the channel statistics. An LMMSE channel estimator given the CDL-C
-  covariance would sit somewhere between R1 and R0. I have not measured it, so I
-  cannot say how much of the gain comes from the network itself and how much from
-  knowing the channel statistics.
+  nothing about the channel statistics. J3 adds a classical receiver that does
+  (R1b), and it matches R2 on this channel to within 0.06 dB.
 - **At high SNR I cannot conclude.** From 10 to 14 dB in 16-QAM, R2 loses 2 blocks
   and R1 loses 7 out of 301,056: the intervals overlap.
 
 Training was cut from 60,000 to 30,000 steps to fit my weekly GPU quota, before the
 full run. The reasons are in `docs/decisions.md`. Numbers come from
 `results/j2_summary.json`.
+
+## J3: what happens outside the training channel
+
+The two networks of J2 are frozen and tested while one parameter at a time moves away
+from the training condition. A fourth receiver joins: **R1b**, an LMMSE channel
+estimator whose covariance is measured on the training condition and then never
+changed. It has the same prior knowledge as R2, without a network. The protocol and
+the verdict rules were written before any unseen run
+([docs/decisions.md](docs/decisions.md)).
+
+![SNR needed for 10 % BLER along each axis](figures/j3_map_snr.png)
+
+![Gain of R2 over R1 and R1b in every condition](figures/j3_map_gain.png)
+
+What the map says, at 10 % BLER:
+
+- **On the training channel, a classical receiver gets the same gain.** R2 beats R1
+  by 1.35 dB (QPSK) and 1.01 dB (16-QAM), but beats R1b by only 0.04 and 0.06 dB.
+  Most of what the network learned is the channel statistics.
+- **Other channel models: R2 keeps its gain over R1** (0.7 to 1.3 dB) and pulls
+  ahead of R1b on CDL-B, D and E (0.2 to 0.6 dB), where the learned covariance no
+  longer fits.
+- **Speed: R2 is the most robust.** At 120 km/h it needs 2.9 dB less than R1 in
+  QPSK, and in 16-QAM it is the only receiver that reaches 10 % BLER at all, at
+  9.0 dB against 3.4 dB for R0. At 250 and 500 km/h, nobody does.
+- **Delay spread of 1000 ns: R2 collapses, R1 does not.** R1 still needs only
+  0.8 dB (QPSK) and 5.1 dB (16-QAM); at 12 dB, R2 still loses 50 % (QPSK) and 81 % (16-QAM) of the blocks,
+  R1b 65 % and 92 %.
+  At 300 ns R1b already fails in 16-QAM while R2 holds.
+- **More pilots make R2 worse.** With 3 DMRS symbols instead of 1, R2 in 16-QAM
+  needs 4.35 dB instead of 3.39, while R1b stays at 3.46. Its gain over R1 drops
+  from 1.01 to 0.18 dB.
+
+What I think explains the failures. These are hypotheses, not tested yet:
+
+- *High speed.* With one DMRS symbol, nothing in the slot measures how the channel
+  turns over time. At 250 km/h the Doppler shift reaches 810 Hz, so the phase of the
+  fastest path moves by about 2 rad between the pilot and the last symbol. R1 assumes
+  the channel is frozen over the slot. R2 seems to track part of that change, perhaps
+  from the data symbols themselves, which would explain why it degrades last.
+- *Large delay spread.* At 1000 ns the channel changes every few subcarriers (rough
+  coherence bandwidth 200 kHz, about 7 subcarriers). R1 interpolates between pilots
+  only 2 subcarriers apart, with no assumption about smoothness, so it still follows.
+  R1b assumes the 100 ns correlation and R2 most likely learned it: both smooth over
+  variations that are really there. R1b failing the same way supports this.
+- *More pilots.* R2 never saw a pilot outside symbol 2. A pilot at another place is
+  input it was never trained to read, and it loses data symbols around it to a
+  pattern it does not know.
+
+Limits of these numbers:
+
+- The channel is applied per subcarrier, so interference between symbols (echoes
+  beyond the 2.3 us cyclic prefix, at 300 and 1000 ns) and between subcarriers
+  (Doppler at 250 and 500 km/h) is not simulated. All receivers look better there
+  than they would in reality.
+- Each SNR point stops at 100 errors per receiver or 10,240 blocks. The intervals
+  come from a bootstrap that treats receivers as independent although they see the
+  same blocks.
+- One network per modulation, one training run each, no repetition with other seeds.
+
+Numbers come from `results/j3_summary.json`, written by `scripts/summarize_map.py`.
+The run took 2 h 30 (QPSK) and 3 h 30 (16-QAM) on two T4.
 
 See [docs/related_work.md](docs/related_work.md) for what is already published and
 what this project adds.

@@ -1,0 +1,1968 @@
+{
+  "j3_map_qpsk": [
+    {
+      "points": [
+        [
+          "channel_model",
+          "CDL-A"
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": -1.45,
+          "ci95_db": [
+            -1.48,
+            -1.427
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": -0.037,
+          "ci95_db": [
+            -0.051,
+            -0.023
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": -1.285,
+          "ci95_db": [
+            -1.299,
+            -1.271
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": -1.358,
+          "ci95_db": [
+            -1.375,
+            -1.343
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": 1.321,
+          "ci95_db": [
+            1.301,
+            1.343
+          ],
+          "verdict": "keeps its advantage"
+        },
+        "R1b": {
+          "gain_db": 0.073,
+          "ci95_db": [
+            0.052,
+            0.094
+          ],
+          "verdict": "keeps its advantage"
+        }
+      }
+    },
+    {
+      "points": [
+        [
+          "channel_model",
+          "CDL-B"
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": -0.978,
+          "ci95_db": [
+            -1.04,
+            -0.926
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": 0.49,
+          "ci95_db": [
+            0.467,
+            0.518
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": -0.243,
+          "ci95_db": [
+            -0.292,
+            -0.195
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": -0.776,
+          "ci95_db": [
+            -0.815,
+            -0.742
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": 1.266,
+          "ci95_db": [
+            1.224,
+            1.312
+          ],
+          "verdict": "keeps its advantage"
+        },
+        "R1b": {
+          "gain_db": 0.533,
+          "ci95_db": [
+            0.473,
+            0.595
+          ],
+          "verdict": "keeps its advantage"
+        }
+      }
+    },
+    {
+      "points": [
+        [
+          "channel_model",
+          "CDL-C"
+        ],
+        [
+          "delay_spread_ns",
+          100
+        ],
+        [
+          "num_dmrs_symbols",
+          1
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": -1.346,
+          "ci95_db": [
+            -1.374,
+            -1.321
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": 0.089,
+          "ci95_db": [
+            0.078,
+            0.101
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": -1.225,
+          "ci95_db": [
+            -1.243,
+            -1.207
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": -1.261,
+          "ci95_db": [
+            -1.28,
+            -1.243
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": 1.35,
+          "ci95_db": [
+            1.328,
+            1.373
+          ],
+          "verdict": "keeps its advantage"
+        },
+        "R1b": {
+          "gain_db": 0.036,
+          "ci95_db": [
+            0.011,
+            0.062
+          ],
+          "verdict": "keeps its advantage"
+        }
+      }
+    },
+    {
+      "points": [
+        [
+          "channel_model",
+          "CDL-D"
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": -1.394,
+          "ci95_db": [
+            -1.412,
+            -1.377
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": 0.037,
+          "ci95_db": [
+            0.029,
+            0.045
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": -0.883,
+          "ci95_db": [
+            -0.892,
+            -0.873
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": -1.245,
+          "ci95_db": [
+            -1.258,
+            -1.233
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": 1.282,
+          "ci95_db": [
+            1.268,
+            1.297
+          ],
+          "verdict": "keeps its advantage"
+        },
+        "R1b": {
+          "gain_db": 0.362,
+          "ci95_db": [
+            0.347,
+            0.378
+          ],
+          "verdict": "keeps its advantage"
+        }
+      }
+    },
+    {
+      "points": [
+        [
+          "channel_model",
+          "CDL-E"
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": -1.367,
+          "ci95_db": [
+            -1.383,
+            -1.353
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": 0.09,
+          "ci95_db": [
+            0.082,
+            0.099
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": -0.747,
+          "ci95_db": [
+            -0.759,
+            -0.735
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": -1.113,
+          "ci95_db": [
+            -1.126,
+            -1.1
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": 1.203,
+          "ci95_db": [
+            1.188,
+            1.219
+          ],
+          "verdict": "keeps its advantage"
+        },
+        "R1b": {
+          "gain_db": 0.366,
+          "ci95_db": [
+            0.348,
+            0.383
+          ],
+          "verdict": "keeps its advantage"
+        }
+      }
+    },
+    {
+      "points": [
+        [
+          "speed_kmh",
+          0
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": -1.345,
+          "ci95_db": [
+            -1.374,
+            -1.322
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": 0.06,
+          "ci95_db": [
+            0.047,
+            0.071
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": -1.246,
+          "ci95_db": [
+            -1.265,
+            -1.228
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": -1.269,
+          "ci95_db": [
+            -1.29,
+            -1.25
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": 1.329,
+          "ci95_db": [
+            1.306,
+            1.352
+          ],
+          "verdict": "keeps its advantage"
+        },
+        "R1b": {
+          "gain_db": 0.023,
+          "ci95_db": [
+            -0.004,
+            0.05
+          ],
+          "verdict": "no clear difference"
+        }
+      }
+    },
+    {
+      "points": [
+        [
+          "speed_kmh",
+          30
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": -1.344,
+          "ci95_db": [
+            -1.372,
+            -1.321
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": 0.144,
+          "ci95_db": [
+            0.132,
+            0.156
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": -1.168,
+          "ci95_db": [
+            -1.186,
+            -1.15
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": -1.239,
+          "ci95_db": [
+            -1.258,
+            -1.22
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": 1.383,
+          "ci95_db": [
+            1.361,
+            1.404
+          ],
+          "verdict": "keeps its advantage"
+        },
+        "R1b": {
+          "gain_db": 0.071,
+          "ci95_db": [
+            0.045,
+            0.097
+          ],
+          "verdict": "keeps its advantage"
+        }
+      }
+    },
+    {
+      "points": [
+        [
+          "speed_kmh",
+          60
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": -1.336,
+          "ci95_db": [
+            -1.362,
+            -1.313
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": 0.444,
+          "ci95_db": [
+            0.424,
+            0.464
+          ],
+          "bler_at_last_snr": 0.0009765625,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": -0.79,
+          "ci95_db": [
+            -0.81,
+            -0.771
+          ],
+          "bler_at_last_snr": 0.0009765625,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": -1.131,
+          "ci95_db": [
+            -1.151,
+            -1.111
+          ],
+          "bler_at_last_snr": 0.000390625,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": 1.575,
+          "ci95_db": [
+            1.547,
+            1.603
+          ],
+          "verdict": "keeps its advantage"
+        },
+        "R1b": {
+          "gain_db": 0.341,
+          "ci95_db": [
+            0.313,
+            0.369
+          ],
+          "verdict": "keeps its advantage"
+        }
+      }
+    },
+    {
+      "points": [
+        [
+          "speed_kmh",
+          120
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": -1.279,
+          "ci95_db": [
+            -1.304,
+            -1.256
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": 2.748,
+          "ci95_db": [
+            2.649,
+            2.85
+          ],
+          "bler_at_last_snr": 0.028125,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": 1.722,
+          "ci95_db": [
+            1.637,
+            1.805
+          ],
+          "bler_at_last_snr": 0.0294921875,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": -0.13,
+          "ci95_db": [
+            -0.174,
+            -0.078
+          ],
+          "bler_at_last_snr": 0.011328125,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": 2.878,
+          "ci95_db": [
+            2.768,
+            2.988
+          ],
+          "verdict": "keeps its advantage"
+        },
+        "R1b": {
+          "gain_db": 1.852,
+          "ci95_db": [
+            1.754,
+            1.946
+          ],
+          "verdict": "keeps its advantage"
+        }
+      }
+    },
+    {
+      "points": [
+        [
+          "speed_kmh",
+          250
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": -1.06,
+          "ci95_db": [
+            -1.104,
+            -1.011
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": null,
+          "ci95_db": null,
+          "bler_at_last_snr": 0.40048828125,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": null,
+          "ci95_db": null,
+          "bler_at_last_snr": 0.40087890625,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": null,
+          "ci95_db": null,
+          "bler_at_last_snr": 0.3130859375,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": null,
+          "ci95_db": null,
+          "verdict": "neither works"
+        },
+        "R1b": {
+          "gain_db": null,
+          "ci95_db": null,
+          "verdict": "neither works"
+        }
+      }
+    },
+    {
+      "points": [
+        [
+          "speed_kmh",
+          500
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": -0.69,
+          "ci95_db": [
+            -0.749,
+            -0.626
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": null,
+          "ci95_db": null,
+          "bler_at_last_snr": 0.7515625,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": null,
+          "ci95_db": null,
+          "bler_at_last_snr": 0.751171875,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": null,
+          "ci95_db": null,
+          "bler_at_last_snr": 0.6880859375,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": null,
+          "ci95_db": null,
+          "verdict": "neither works"
+        },
+        "R1b": {
+          "gain_db": null,
+          "ci95_db": null,
+          "verdict": "neither works"
+        }
+      }
+    },
+    {
+      "points": [
+        [
+          "delay_spread_ns",
+          30
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": -1.496,
+          "ci95_db": [
+            -1.53,
+            -1.483
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": -0.113,
+          "ci95_db": [
+            -0.126,
+            -0.101
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": -1.299,
+          "ci95_db": [
+            -1.311,
+            -1.287
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": -1.413,
+          "ci95_db": [
+            -1.426,
+            -1.401
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": 1.3,
+          "ci95_db": [
+            1.282,
+            1.318
+          ],
+          "verdict": "keeps its advantage"
+        },
+        "R1b": {
+          "gain_db": 0.114,
+          "ci95_db": [
+            0.097,
+            0.132
+          ],
+          "verdict": "keeps its advantage"
+        }
+      }
+    },
+    {
+      "points": [
+        [
+          "delay_spread_ns",
+          300
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": -0.796,
+          "ci95_db": [
+            -0.832,
+            -0.762
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": 0.733,
+          "ci95_db": [
+            0.715,
+            0.752
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": 2.461,
+          "ci95_db": [
+            2.404,
+            2.524
+          ],
+          "bler_at_last_snr": 0.00185546875,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": -0.324,
+          "ci95_db": [
+            -0.354,
+            -0.297
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": 1.057,
+          "ci95_db": [
+            1.025,
+            1.093
+          ],
+          "verdict": "keeps its advantage"
+        },
+        "R1b": {
+          "gain_db": 2.785,
+          "ci95_db": [
+            2.722,
+            2.855
+          ],
+          "verdict": "keeps its advantage"
+        }
+      }
+    },
+    {
+      "points": [
+        [
+          "delay_spread_ns",
+          1000
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": -0.821,
+          "ci95_db": [
+            -0.847,
+            -0.799
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": 0.824,
+          "ci95_db": [
+            0.809,
+            0.84
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": null,
+          "ci95_db": null,
+          "bler_at_last_snr": 0.65341796875,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": null,
+          "ci95_db": null,
+          "bler_at_last_snr": 0.4978515625,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": null,
+          "ci95_db": null,
+          "verdict": "collapse"
+        },
+        "R1b": {
+          "gain_db": null,
+          "ci95_db": null,
+          "verdict": "neither works"
+        }
+      }
+    },
+    {
+      "points": [
+        [
+          "num_dmrs_symbols",
+          2
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": -1.277,
+          "ci95_db": [
+            -1.296,
+            -1.258
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": -0.039,
+          "ci95_db": [
+            -0.053,
+            -0.024
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": -1.221,
+          "ci95_db": [
+            -1.239,
+            -1.203
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": -0.999,
+          "ci95_db": [
+            -1.02,
+            -0.979
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": 0.96,
+          "ci95_db": [
+            0.936,
+            0.986
+          ],
+          "verdict": "keeps its advantage"
+        },
+        "R1b": {
+          "gain_db": -0.222,
+          "ci95_db": [
+            -0.249,
+            -0.194
+          ],
+          "verdict": "worse"
+        }
+      }
+    },
+    {
+      "points": [
+        [
+          "num_dmrs_symbols",
+          3
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": -1.195,
+          "ci95_db": [
+            -1.217,
+            -1.173
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": 0.271,
+          "ci95_db": [
+            0.259,
+            0.283
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": -1.154,
+          "ci95_db": [
+            -1.177,
+            -1.131
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": -0.858,
+          "ci95_db": [
+            -0.873,
+            -0.843
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": 1.129,
+          "ci95_db": [
+            1.109,
+            1.148
+          ],
+          "verdict": "keeps its advantage"
+        },
+        "R1b": {
+          "gain_db": -0.296,
+          "ci95_db": [
+            -0.324,
+            -0.269
+          ],
+          "verdict": "worse"
+        }
+      }
+    }
+  ],
+  "j3_map_16qam": [
+    {
+      "points": [
+        [
+          "channel_model",
+          "CDL-A"
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": 3.222,
+          "ci95_db": [
+            3.207,
+            3.236
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": 4.304,
+          "ci95_db": [
+            4.293,
+            4.316
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": 3.342,
+          "ci95_db": [
+            3.327,
+            3.356
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": 3.287,
+          "ci95_db": [
+            3.272,
+            3.302
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": 1.017,
+          "ci95_db": [
+            0.998,
+            1.036
+          ],
+          "verdict": "keeps its advantage"
+        },
+        "R1b": {
+          "gain_db": 0.055,
+          "ci95_db": [
+            0.034,
+            0.075
+          ],
+          "verdict": "keeps its advantage"
+        }
+      }
+    },
+    {
+      "points": [
+        [
+          "channel_model",
+          "CDL-B"
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": 3.709,
+          "ci95_db": [
+            3.656,
+            3.759
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": 4.846,
+          "ci95_db": [
+            4.824,
+            4.869
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": 4.567,
+          "ci95_db": [
+            4.513,
+            4.608
+          ],
+          "bler_at_last_snr": 0.00029296875,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": 3.923,
+          "ci95_db": [
+            3.875,
+            3.978
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": 0.923,
+          "ci95_db": [
+            0.864,
+            0.975
+          ],
+          "verdict": "keeps its advantage"
+        },
+        "R1b": {
+          "gain_db": 0.644,
+          "ci95_db": [
+            0.568,
+            0.708
+          ],
+          "verdict": "keeps its advantage"
+        }
+      }
+    },
+    {
+      "points": [
+        [
+          "channel_model",
+          "CDL-C"
+        ],
+        [
+          "delay_spread_ns",
+          100
+        ],
+        [
+          "num_dmrs_symbols",
+          1
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": 3.321,
+          "ci95_db": [
+            3.299,
+            3.343
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": 4.397,
+          "ci95_db": [
+            4.384,
+            4.41
+          ],
+          "bler_at_last_snr": 9.765625e-05,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": 3.451,
+          "ci95_db": [
+            3.426,
+            3.475
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": 3.391,
+          "ci95_db": [
+            3.367,
+            3.414
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": 1.006,
+          "ci95_db": [
+            0.98,
+            1.034
+          ],
+          "verdict": "keeps its advantage"
+        },
+        "R1b": {
+          "gain_db": 0.06,
+          "ci95_db": [
+            0.027,
+            0.094
+          ],
+          "verdict": "keeps its advantage"
+        }
+      }
+    },
+    {
+      "points": [
+        [
+          "channel_model",
+          "CDL-D"
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": 3.25,
+          "ci95_db": [
+            3.235,
+            3.264
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": 4.359,
+          "ci95_db": [
+            4.347,
+            4.371
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": 3.734,
+          "ci95_db": [
+            3.722,
+            3.746
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": 3.561,
+          "ci95_db": [
+            3.552,
+            3.57
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": 0.798,
+          "ci95_db": [
+            0.783,
+            0.813
+          ],
+          "verdict": "keeps its advantage"
+        },
+        "R1b": {
+          "gain_db": 0.173,
+          "ci95_db": [
+            0.159,
+            0.188
+          ],
+          "verdict": "keeps its advantage"
+        }
+      }
+    },
+    {
+      "points": [
+        [
+          "channel_model",
+          "CDL-E"
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": 3.326,
+          "ci95_db": [
+            3.305,
+            3.346
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": 4.44,
+          "ci95_db": [
+            4.427,
+            4.454
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": 4.073,
+          "ci95_db": [
+            4.058,
+            4.087
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": 3.765,
+          "ci95_db": [
+            3.752,
+            3.778
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": 0.675,
+          "ci95_db": [
+            0.657,
+            0.694
+          ],
+          "verdict": "keeps its advantage"
+        },
+        "R1b": {
+          "gain_db": 0.308,
+          "ci95_db": [
+            0.289,
+            0.327
+          ],
+          "verdict": "keeps its advantage"
+        }
+      }
+    },
+    {
+      "points": [
+        [
+          "speed_kmh",
+          0
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": 3.324,
+          "ci95_db": [
+            3.301,
+            3.345
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": 4.344,
+          "ci95_db": [
+            4.332,
+            4.356
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": 3.393,
+          "ci95_db": [
+            3.37,
+            3.416
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": 3.358,
+          "ci95_db": [
+            3.336,
+            3.38
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": 0.986,
+          "ci95_db": [
+            0.961,
+            1.011
+          ],
+          "verdict": "keeps its advantage"
+        },
+        "R1b": {
+          "gain_db": 0.035,
+          "ci95_db": [
+            0.003,
+            0.067
+          ],
+          "verdict": "keeps its advantage"
+        }
+      }
+    },
+    {
+      "points": [
+        [
+          "speed_kmh",
+          30
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": 3.316,
+          "ci95_db": [
+            3.294,
+            3.337
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": 4.533,
+          "ci95_db": [
+            4.518,
+            4.548
+          ],
+          "bler_at_last_snr": 0.0001953125,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": 3.578,
+          "ci95_db": [
+            3.556,
+            3.597
+          ],
+          "bler_at_last_snr": 9.765625e-05,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": 3.453,
+          "ci95_db": [
+            3.428,
+            3.478
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": 1.08,
+          "ci95_db": [
+            1.051,
+            1.11
+          ],
+          "verdict": "keeps its advantage"
+        },
+        "R1b": {
+          "gain_db": 0.125,
+          "ci95_db": [
+            0.093,
+            0.158
+          ],
+          "verdict": "keeps its advantage"
+        }
+      }
+    },
+    {
+      "points": [
+        [
+          "speed_kmh",
+          60
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": 3.332,
+          "ci95_db": [
+            3.307,
+            3.356
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": 5.406,
+          "ci95_db": [
+            5.373,
+            5.443
+          ],
+          "bler_at_last_snr": 0.0052734375,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": 4.412,
+          "ci95_db": [
+            4.38,
+            4.447
+          ],
+          "bler_at_last_snr": 0.00498046875,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": 3.904,
+          "ci95_db": [
+            3.882,
+            3.926
+          ],
+          "bler_at_last_snr": 0.00166015625,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": 1.502,
+          "ci95_db": [
+            1.462,
+            1.544
+          ],
+          "verdict": "keeps its advantage"
+        },
+        "R1b": {
+          "gain_db": 0.508,
+          "ci95_db": [
+            0.469,
+            0.549
+          ],
+          "verdict": "keeps its advantage"
+        }
+      }
+    },
+    {
+      "points": [
+        [
+          "speed_kmh",
+          120
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": 3.404,
+          "ci95_db": [
+            3.369,
+            3.438
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": null,
+          "ci95_db": null,
+          "bler_at_last_snr": 0.20146484375,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": null,
+          "ci95_db": null,
+          "bler_at_last_snr": 0.1923828125,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": 9.035,
+          "ci95_db": [
+            8.854,
+            9.341
+          ],
+          "bler_at_last_snr": 0.072265625,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": null,
+          "ci95_db": null,
+          "verdict": "only R2 works"
+        },
+        "R1b": {
+          "gain_db": null,
+          "ci95_db": null,
+          "verdict": "only R2 works"
+        }
+      }
+    },
+    {
+      "points": [
+        [
+          "speed_kmh",
+          250
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": 3.577,
+          "ci95_db": [
+            3.511,
+            3.625
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": null,
+          "ci95_db": null,
+          "bler_at_last_snr": 0.6349609375,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": null,
+          "ci95_db": null,
+          "bler_at_last_snr": 0.62470703125,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": null,
+          "ci95_db": null,
+          "bler_at_last_snr": 0.48125,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": null,
+          "ci95_db": null,
+          "verdict": "neither works"
+        },
+        "R1b": {
+          "gain_db": null,
+          "ci95_db": null,
+          "verdict": "neither works"
+        }
+      }
+    },
+    {
+      "points": [
+        [
+          "speed_kmh",
+          500
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": 3.966,
+          "ci95_db": [
+            3.907,
+            4.026
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": null,
+          "ci95_db": null,
+          "bler_at_last_snr": 0.8896484375,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": null,
+          "ci95_db": null,
+          "bler_at_last_snr": 0.88505859375,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": null,
+          "ci95_db": null,
+          "bler_at_last_snr": 0.80341796875,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": null,
+          "ci95_db": null,
+          "verdict": "neither works"
+        },
+        "R1b": {
+          "gain_db": null,
+          "ci95_db": null,
+          "verdict": "neither works"
+        }
+      }
+    },
+    {
+      "points": [
+        [
+          "delay_spread_ns",
+          30
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": 3.124,
+          "ci95_db": [
+            3.11,
+            3.137
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": 4.234,
+          "ci95_db": [
+            4.224,
+            4.245
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": 3.302,
+          "ci95_db": [
+            3.291,
+            3.313
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": 3.254,
+          "ci95_db": [
+            3.243,
+            3.265
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": 0.98,
+          "ci95_db": [
+            0.965,
+            0.996
+          ],
+          "verdict": "keeps its advantage"
+        },
+        "R1b": {
+          "gain_db": 0.048,
+          "ci95_db": [
+            0.032,
+            0.064
+          ],
+          "verdict": "keeps its advantage"
+        }
+      }
+    },
+    {
+      "points": [
+        [
+          "delay_spread_ns",
+          300
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": 3.908,
+          "ci95_db": [
+            3.86,
+            3.961
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": 5.002,
+          "ci95_db": [
+            4.98,
+            5.022
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": null,
+          "ci95_db": null,
+          "bler_at_last_snr": 0.15986328125,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": 4.541,
+          "ci95_db": [
+            4.518,
+            4.561
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": 0.461,
+          "ci95_db": [
+            0.431,
+            0.491
+          ],
+          "verdict": "keeps its advantage"
+        },
+        "R1b": {
+          "gain_db": null,
+          "ci95_db": null,
+          "verdict": "only R2 works"
+        }
+      }
+    },
+    {
+      "points": [
+        [
+          "delay_spread_ns",
+          1000
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": 3.902,
+          "ci95_db": [
+            3.866,
+            3.939
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": 5.139,
+          "ci95_db": [
+            5.129,
+            5.15
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": null,
+          "ci95_db": null,
+          "bler_at_last_snr": 0.91591796875,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": null,
+          "ci95_db": null,
+          "bler_at_last_snr": 0.81376953125,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": null,
+          "ci95_db": null,
+          "verdict": "collapse"
+        },
+        "R1b": {
+          "gain_db": null,
+          "ci95_db": null,
+          "verdict": "neither works"
+        }
+      }
+    },
+    {
+      "points": [
+        [
+          "num_dmrs_symbols",
+          2
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": 3.374,
+          "ci95_db": [
+            3.347,
+            3.402
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": 4.31,
+          "ci95_db": [
+            4.298,
+            4.322
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": 3.423,
+          "ci95_db": [
+            3.394,
+            3.452
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": 3.648,
+          "ci95_db": [
+            3.629,
+            3.665
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": 0.662,
+          "ci95_db": [
+            0.641,
+            0.685
+          ],
+          "verdict": "keeps its advantage"
+        },
+        "R1b": {
+          "gain_db": -0.225,
+          "ci95_db": [
+            -0.259,
+            -0.19
+          ],
+          "verdict": "worse"
+        }
+      }
+    },
+    {
+      "points": [
+        [
+          "num_dmrs_symbols",
+          3
+        ]
+      ],
+      "receivers": {
+        "R0": {
+          "snr_db": 3.416,
+          "ci95_db": [
+            3.383,
+            3.45
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1": {
+          "snr_db": 4.53,
+          "ci95_db": [
+            4.519,
+            4.541
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R1b": {
+          "snr_db": 3.464,
+          "ci95_db": [
+            3.429,
+            3.499
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        },
+        "R2": {
+          "snr_db": 4.345,
+          "ci95_db": [
+            4.329,
+            4.362
+          ],
+          "bler_at_last_snr": 0.0,
+          "last_snr_db": 12.0
+        }
+      },
+      "R2_against": {
+        "R1": {
+          "gain_db": 0.185,
+          "ci95_db": [
+            0.165,
+            0.204
+          ],
+          "verdict": "keeps its advantage"
+        },
+        "R1b": {
+          "gain_db": -0.881,
+          "ci95_db": [
+            -0.92,
+            -0.843
+          ],
+          "verdict": "worse"
+        }
+      }
+    }
+  ]
+}

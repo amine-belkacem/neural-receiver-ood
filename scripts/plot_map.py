@@ -32,6 +32,8 @@ STYLE = {
     "R1b": {"color": "#e87ba4", "label": "R1b LMMSE, training statistics", "ls": "-", "marker": "^"},
     "R2": {"color": "#6250d6", "label": "R2 neural receiver", "ls": "-", "marker": "D"},
 }
+# Cells without a gain: the verdict decides the background.
+VERDICT_COLORS = {"collapse": "#f3c4d6", "only R2 works": "#bfe8d8", "neither works": "#e4e3e0"}
 NEVER_DB = 13.5   # drawn above the 12 dB end of the sweep
 
 
@@ -104,7 +106,9 @@ def plot_gain(data: dict[str, list[dict]], labels: list[str], out: Path) -> None
     fig, ax = plt.subplots(figsize=(2.4 * gains.shape[1] + 2.4, 0.36 * len(rows) + 1.5))
     image = ax.imshow(gains, cmap=cmap, norm=TwoSlopeNorm(0.0, -limit, limit), aspect="auto")
     for (i, j), text in texts.items():
-        ax.text(j, i, text, ha="center", va="center", fontsize=8, color="#222222")
+        if text in VERDICT_COLORS:
+            ax.add_patch(plt.Rectangle((j - 0.5, i - 0.5), 1, 1, color=VERDICT_COLORS[text], zorder=2))
+        ax.text(j, i, text, ha="center", va="center", fontsize=8, color="#222222", zorder=3)
     ax.set_xticks(range(gains.shape[1]), [f"{label}\nR2 vs {ref}" for label in labels for ref in references])
     ax.xaxis.tick_top()
     ax.set_yticks(range(len(rows)), [f"{AXIS_LABELS[a]}: {v}" + (" (seen)" if v == SEEN[a] else "") for a, v in rows])
